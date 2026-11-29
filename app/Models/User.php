@@ -8,8 +8,7 @@ use App\Models\Article;
 use App\Models\Pet;
 
 /**
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Pet> $pets
- * @method \Illuminate\Database\Eloquent\Relations\BelongsToMany pets()
+ * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Pet[] $pets
  */
 
 class User extends Authenticatable
@@ -17,7 +16,7 @@ class User extends Authenticatable
     use Notifiable;
 
     protected $primaryKey = 'userID';
-
+ 
     protected $fillable = [
         'name', 
         'email', 
@@ -29,9 +28,19 @@ class User extends Authenticatable
         'password_hash',
     ];
 
+    public function getAuthIdentifierName()
+    {
+        return 'userID';
+    }
+
     public function getAuthPassword()
     {
         return $this->password_hash;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role_id === 1;
     }
 
     public function role()
@@ -47,12 +56,12 @@ class User extends Authenticatable
     public function pets()
     {
         return $this->belongsToMany(
-            Pet::class,       // Связанная модель
-            'user_pets',      // Промежуточная таблица
-            'user_id',        // Внешний ключ в промежуточной таблице,指向 текущую модель (User)
-            'pet_id',         // Внешний ключ в промежуточной таблице,指向 связанную модель (Pet)
-            'userID',         // !!! ЛОКАЛЬНЫЙ КЛЮЧ В ТАБЛИЦЕ users (вместо дефолтного 'id')
-            'petID'           // !!! РОДСТВЕННЫЙ КЛЮЧ В ТАБЛИЦЕ pets (вместо дефолтного 'id')
-        )->withTimestamps();
+            Pet::class,
+            'user_pets',
+            'user_id',
+            'pet_id',
+            'userID',
+            'petID'
+        );
     }
 }

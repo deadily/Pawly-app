@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class UserPet extends Model
 {
-    protected $table = 'user_pets'; // Явно указываем имя таблицы
+    protected $table = 'user_pets';
     protected $fillable = ['user_id', 'pet_id'];
 
     public function user()

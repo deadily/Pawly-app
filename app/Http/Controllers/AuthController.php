@@ -6,67 +6,104 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
 {
-    // Константы для ролей (удобно использовать в коде вместо магических чисел)
     const ROLE_ADMIN = 1;
     const ROLE_USER = 2;
 
-    // Обработка входа
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => 'required|string',
-            'password' => 'required|string',
+        $validator = Validator::make($request->all(), [
+            'email' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:6'],
+        ], [
+            'email.required' => 'Введите логин или адрес эл. почты.',
+            'password.required' => 'Введите пароль.',
+            'password.min' => 'Пароль должен содержать не менее 6 символов.',
         ]);
 
-        // Ищем пользователя по email или имени
+        if ($validator->fails()) {
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('openLoginModal', true);
+        }
+
+        $credentials = $validator->validated();
+
         $user = User::where('email', $credentials['email'])
                     ->orWhere('name', $credentials['email'])
                     ->first();
 
-        if ($user && Hash::check($credentials['password'], $user->password_hash)) {
-            Auth::login($user);
-            
-            // Редирект в зависимости от роли
-            if ($user->role_id === self::ROLE_ADMIN) {
-                return redirect()->route('admin.dashboard');
-            }
-            
-            return redirect()->route('dashboard');
+        if (!$user) {
+            return back()
+                ->withErrors(['login_email' => 'Аккаунт с таким логином или почтой не найден. Попробуйте зарегистрироваться.'])
+                ->withInput()
+                ->with('openLoginModal', true);
         }
 
-        return back()
-            ->withErrors(['email' => 'Неверные учетные данные'])
-            ->withInput();
+        if (!Hash::check($credentials['password'], $user->password_hash)) {
+            return back()
+                ->withErrors(['login_password' => 'Неверный пароль. Попробуйте еще раз.'])
+                ->withInput()
+                ->with('openLoginModal', true);
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+        
+        if (Gate::allows('view-admin')) {
+            return redirect()->route('articles.index');
+        }
+        
+        return redirect()->route('main');
     }
 
-    // Обработка регистрации
     public function register(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255|unique:users,name',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6',
-            'agree_rules' => 'required|accepted',
+            'password' => 'required|string|min:6|confirmed',
+            'agree_rules' => 'accepted',
+        ], [
+            'name.required' => 'Придумайте логин.',
+            'name.unique' => 'Этот логин уже занят.',
+            'email.required' => 'Введите адрес эл. почты.',
+            'email.email' => 'Введите корректный адрес эл. почты.',
+            'email.unique' => 'Эта почта уже зарегистрирована.',
+            'password.required' => 'Придумайте пароль.',
+            'password.min' => 'Пароль должен содержать не менее 6 символов.',
+            'password.confirmed' => 'Пароли не совпадают.',
+            'agree_rules.accepted' => 'Необходимо отметить согласие с правилами сайта и обработкой персональных данных.',
         ]);
+
+        if ($validator->fails()) {
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('openRegisterModal', true);
+        }
+
+        $validated = $validator->validated();
 
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password_hash' => Hash::make($validated['password']),
-            // ВСЕГДА присваиваем роль "Пользователь" (ID=2) при регистрации
             'role_id' => self::ROLE_USER, 
         ]);
 
         Auth::login($user);
+        $request->session()->regenerate();
         
-        // Если выбрал "Есть питомец" - редирект на форму добавления
-        if ($request->has('has_pet')) {
-        return redirect()->route('pets.create'); // Форма добавления питомца
-    }
+        if ($request->boolean('has_pet')) {
+            return redirect()->route('petreg');
+        }
 
-    return redirect()->route('dashboard'); // Страница без питомца
+        return redirect()->route('main');
     }
 }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pawly - Профиль</title>
     
-    <!-- Подключаем стили через Vite -->
+
     @vite(['resources/css/style-mainp.css', 'resources/js/app.js'])
 </head>
 <body>
@@ -23,8 +23,8 @@
                 </div>
                 <nav class="nav-area">
                     <a href="{{ route('articles.index') }}" class="nav-item">Статьи</a>
-                    <a href="#" class="nav-item">О нас</a>
-                    <a href="{{ route('dashboard') }}" class="nav-item active">Профиль</a>
+                    <a href="#about" class="nav-item">О нас</a>
+                    <a href="{{ route('profile') }}" class="nav-item active">Профиль</a>
                 </nav>
             </div>
         </header>
@@ -73,7 +73,6 @@
                     </div>
                 </div>
                 
-                <!-- Боковые карточки статей -->
                 <div class="article-card side-card side-left">
                     <img src="{{ asset('img/dog-1.png') }}" alt="Pet" class="pet-img">
                     <div class="article-content">
@@ -91,7 +90,7 @@
             </div>
         </section>
 
-        <footer class="footer">
+        <footer class="footer" id="about">
             <div class="grid-wrapper footer-grid">
                 <div class="cat-area">
                     <img src="{{ asset('img/lying-cat.png') }}" alt="Black Cat" class="cat-decoration">

@@ -3,14 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Article;
 
 class Tag extends Model
 {
-    protected $fillable = ['name'];
+    public $timestamps = false;
 
-    public function articles()
-    {
-        return $this->hasMany(Article::class, 'tag_id');
-    }
+    // Укажите здесь точное имя первичного ключа из таблицы tags (например, 'tagID' или 'tag_id')
+    protected $primaryKey = 'tagID'; 
+
+    protected $fillable = ['name'];
 }
