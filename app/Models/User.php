@@ -15,8 +15,11 @@ class User extends Authenticatable
 {
     use Notifiable;
 
+    public const ROLE_ADMIN = 1;
+    public const ROLE_USER = 2;
+
     protected $primaryKey = 'userID';
- 
+
     protected $fillable = [
         'name', 
         'email', 
@@ -28,19 +31,16 @@ class User extends Authenticatable
         'password_hash',
     ];
 
-    public function getAuthIdentifierName()
+    protected function casts(): array
     {
-        return 'userID';
-    }
-
-    public function getAuthPassword()
-    {
-        return $this->password_hash;
+        return [
+            'role_id' => 'integer',
+        ];
     }
 
     public function isAdmin(): bool
     {
-        return $this->role_id === 1;
+        return $this->role_id === self::ROLE_ADMIN;
     }
 
     public function role()

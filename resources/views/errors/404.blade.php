@@ -35,9 +35,7 @@
 
         <footer class="container footer">
             <div class="footer-content">
-                <div class="footer-left">
-                    <img src="{{ asset('img/google.svg') }}" alt="Mail">
-                </div>
+                
                 <div class="copyright">©Pawly 2025</div>
             </div>
         </footer>

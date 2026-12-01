@@ -17,7 +17,7 @@
         <header class="container">
             <div class="header-content">
                 <div class="logo-container">
-                    <a href="{{ route('home') }}">
+                    <a href="{{ route('main') }}">
                         <img src="{{ asset('img/logo.svg') }}" alt="Pawly Logo">
                     </a>
                 </div>
@@ -90,9 +90,6 @@
         <footer class="container footer">
             <div class="footer-content">
                 <div class="footer-left">
-                    <a href="https://google.com" target="_blank" rel="noopener noreferrer">
-                        <img src="{{ asset('img/google.svg') }}" alt="G">
-                    </a>
                 </div>
                 <div class="copyright">©Pawly {{ date('Y') }}</div>
             </div>
@@ -100,15 +97,13 @@
 
     </div>
     
-    <!-- Модальные окна -->
     <div id="modal-overlay" class="modal-overlay"></div>
 
-    <!-- Окно ВХОДА -->
     <div id="modal-login" class="modal-window">
         <div class="modal-content">
             <h2 class="modal-title">Вход</h2>
             
-            <form action="{{ route('login') }}" method="POST" class="auth-form" novalidate>
+            <form action="{{ route('login.post') }}" method="POST" class="auth-form" novalidate>
                 @csrf
                 
                 <div class="form-group">
@@ -141,7 +136,6 @@
         </button>
     </div>
 
-    <!-- Окно РЕГИСТРАЦИИ -->
     <div id="modal-register" class="modal-window" style="display: none;">
         <div class="modal-content">
             <h2 class="modal-title">Регистрация</h2>

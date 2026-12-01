@@ -12,12 +12,18 @@
 
         <header class="header">
             <div class="logo-container">
-                <a href="{{ route('home') }}">
+                <a href="{{ route('main') }}">
                     <img src="{{ asset('img/logo.svg') }}" alt="Pawly" class="logo-img">
                 </a>
             </div>
-            <nav class="top-nav">
+            <nav class="top-nav" style="display: flex; align-items: center; gap: 20px;">
                 <span class="nav-text">Пользователь</span>
+                <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+                    @csrf
+                    <button type="submit" class="btn btn-red" style="padding: 8px 16px; cursor: pointer;">
+                        Выйти
+                    </button>
+                </form>
             </nav>
         </header>
 
@@ -28,7 +34,6 @@
 
         @isset($user)
             
-            {{-- Секция информации о пользователе --}}
             <section class="blue-card user-info-section">
                 <div class="avatar-container">
                     <div class="avatar-placeholder">
@@ -37,20 +42,34 @@
                     </div>
                 </div>
 
+                @if(session('success'))
+                    <div style="background: #e6f7ed; color: #2e7d32; padding: 12px 18px; border-radius: 12px; margin-bottom: 15px; text-align: center;">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if($errors->any())
+                    <div style="background: #fff0f0; color: #c62828; padding: 12px 18px; border-radius: 12px; margin-bottom: 15px;">
+                        <ul style="margin: 0; padding-left: 20px;">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
                 <form action="{{ route('profile.update', $user->userID) }}" method="POST" class="user-form">
                     @csrf
                     @method('PUT')
 
                     <div class="input-group full-width">
                         <input type="text" name="name" class="input-field" placeholder="Имя пользователя" 
-                               value="{{ old('name', $user->name) }}">
+                            value="{{ old('name', $user->name) }}" required>
                     </div>
                     
-                    <div class="form-row">
+                    <div class="input-group full-width">
                         <input type="email" name="email" class="input-field" placeholder="Почта" 
-                               value="{{ old('email', $user->email) }}">
-                        
-                        <input type="password" name="password" class="input-field" placeholder="Новый пароль">
+                            value="{{ old('email', $user->email) }}" required>
                     </div>
 
                     <div class="buttons-row">
@@ -60,10 +79,8 @@
                 </form>
             </section>
 
-            {{-- Секция питомцев --}}
             <section class="blue-card pets-section">
                 
-                {{-- Слот добавления нового питомца --}}
                 <div class="pet-slot add-slot">
                     <div class="add-box">
                         <a href="{{ route('petreg') }}">
@@ -75,12 +92,11 @@
                     </a>
                 </div>
 
-                {{-- Динамический вывод питомцев --}}
                 @forelse($user->pets as $pet)
                     <div class="pet-slot">
-                        <div class="pet-card">
-                            <img src="{{ $pet->photo_url ?? asset('img/cat-5.png') }}" 
-                                 alt="{{ $pet->name }}" class="pet-img">
+                        <div class="pet-card {{ $pet->is_alive === false ? 'memorial-pet' : '' }}">
+                            <img src="{{ $pet->pet_avatar_url ?? asset('img/cat-5.png') }}" 
+                                alt="{{ $pet->name }}" class="pet-img">
                             <a href="{{ route('pet.profile', $pet->petID) }}">
                                 <div class="pet-overlay">{{ $pet->name }}</div>
                             </a>
@@ -94,7 +110,6 @@
             </section>
 
         @else
-            {{-- Блок на случай, если $user не передан (для отладки) --}}
             <div class="error-message" style="text-align:center; padding: 20px;">
                 <p>Ошибка загрузки профиля. Данные пользователя недоступны.</p>
                 <a href="{{ route('login') }}">Войти в аккаунт</a>
@@ -104,9 +119,7 @@
         <footer class="footer">
             <div class="footer-content">
                 <div class="footer-left">
-                    <a href="#">
-                        <img src="{{ asset('img/google.svg') }}" alt="G">
-                    </a>
+                    
                 </div>
                 <div class="copyright">©Pawly {{ date('Y') }}</div>
             </div>
@@ -121,5 +134,7 @@
             }
         }
     </script>
+
+    
 </body>
 </html>

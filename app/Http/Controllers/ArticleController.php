@@ -4,112 +4,77 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Tag;
+use App\Services\ArticleService;
+use App\Validators\ArticleValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
-    const ROLE_ADMIN = 1;
+    public function __construct(
+        private ArticleService $articleService
+    ) {}
 
-    public function index()
+    public function index(Request $request)
     {
-        $articles = Article::with(['author', 'tag'])
-                            ->approved()
-                            ->latest()
-                            ->paginate(10);
-                           
-        return view('articles.index', compact('articles'));
+        $filters = $request->only(['search', 'tag', 'species']);
+
+        $articles = $this->articleService->getPaginatedApproved(4, $filters);
+        $pendingArticles = $this->articleService->getPendingForAdmin();
+        $tags = Tag::all();
+
+        return view('articles.index', compact('articles', 'pendingArticles', 'tags', 'filters'));
     }
+
 
     public function create()
     {
-        $tags = Tag::all();
-        return view('articles.create', compact('tags'));
+        return view('articles.create', ['tags' => Tag::all()]);
     }
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
-            'tag_id' => 'nullable|exists:tags,id',
-            'banner_photo_url' => 'nullable|url',
-        ]);
+        $validated = ArticleValidator::validateStore($request->all());
 
-        $validated['user_id'] = Auth::id();
-        $validated['is_approved'] = false;
-
-        Article::create($validated);
+        $this->articleService->createArticle(
+            $validated,
+            Auth::id(),
+            $request->file('banner_photo')
+        );
 
         return redirect()->route('articles.index')
-                        ->with('success', 'Статья отправлена на модерацию!');
+            ->with('success', 'Статья отправлена на модерацию!');
     }
 
     public function show(Article $article)
     {
         $article->load(['author', 'tag']);
+        $ratingData = $this->articleService->getArticleRatingData($article, Auth::id());
 
-        $userRating = 0;
-        if (\Illuminate\Support\Facades\Auth::check()) {
-            $userRating = \App\Models\ArticleRating::where('article_id', $article->articleID)
-                ->where('user_id', \Illuminate\Support\Facades\Auth::id())
-                ->value('rating') ?? 0;
-        }
-
-        $averageRating = round(\App\Models\ArticleRating::where('article_id', $article->articleID)->avg('rating') ?? 0, 1);
-
-        return view('articles.show', compact('article', 'userRating', 'averageRating'));
+        return view('articles.show', array_merge(['article' => $article], $ratingData));
     }
 
     public function approve(Article $article)
     {
-        if (!\Illuminate\Support\Facades\Gate::allows('view-admin')) {
-            abort(403, 'Доступ запрещен');
-        }
-
         $article->update(['is_approved' => true]);
 
         return redirect()->back()->with('success', 'Статья одобрена!');
     }
 
-    public function pending()
-    {
-        if (!Auth::check() || Auth::user()->role_id !== self::ROLE_ADMIN) {
-            abort(403, 'Доступ запрещен');
-        }
-
-        $pendingArticles = Article::with(['author', 'tag'])
-                                ->where('is_approved', false)
-                                ->latest()
-                                ->get();
-
-        return view('articles.pending', compact('pendingArticles'));
-    }
-
     public function rate(Request $request, Article $article)
     {
-        $validated = $request->validate([
-            'rating' => 'required|integer|min:1|max:5',
-        ]);
+        $validated = ArticleValidator::validateRate($request->all());
 
-        // Сохраняем или обновляем оценку текущего пользователя
-        \App\Models\ArticleRating::updateOrCreate(
-            [
-                'article_id' => $article->articleID,
-                'user_id'    => \Illuminate\Support\Facades\Auth::id(),
-            ],
-            [
-                'rating' => $validated['rating'],
-            ]
+        $average = $this->articleService->rateArticle(
+            $article,
+            Auth::id(),
+            $validated['rating']
         );
-
-        // Считаем новый средний рейтинг статьи
-        $avgRating = \App\Models\ArticleRating::where('article_id', $article->articleID)->avg('rating');
 
         return response()->json([
             'success' => true,
             'rating'  => $validated['rating'],
-            'average' => round($avgRating, 1),
+            'average' => $average,
         ]);
     }
 }

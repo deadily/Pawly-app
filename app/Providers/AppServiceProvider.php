@@ -10,14 +10,8 @@ class AppServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        // Определяем шлюз для проверки прав администратора
-        Gate::define('view-admin', function (User $user) {
-            return $user->role_id === 1; // ROLE_ADMIN
-        });
+        Gate::define('view-admin', fn (User $user) => $user->isAdmin());
 
-        // Шлюз для обычных пользователей
-        Gate::define('is-user', function (User $user) {
-            return $user->role_id === 2; // ROLE_USER
-        });
+        Gate::define('is-user', fn (User $user) => $user->role_id === User::ROLE_USER);
     }
 }

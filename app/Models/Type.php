@@ -3,14 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Pet;
 
 class Type extends Model
 {
-    protected $fillable = ['name'];
+    protected $primaryKey = 'typeID';
+    public $timestamps = false;
 
-    public function pets()
-    {
-        return $this->hasMany(Pet::class, 'type_id');
-    }
+    protected $fillable = ['name', 'icon_url'];
 }

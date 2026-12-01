@@ -6,19 +6,9 @@ use App\Models\User;
 
 class UserPolicy
 {
-    /**
-     * Определить, может ли пользователь просматривать админ-панель
-     */
-    public function viewAdmin(User $user): bool
+    public function update(User $currentUser, User $profileUser): bool
     {
-        return $user->role_id === 1; // ROLE_ADMIN
+        return $currentUser->userID === $profileUser->userID || $currentUser->isAdmin();
     }
 
-    /**
-     * Определить, является ли пользователь обычным пользователем
-     */
-    public function isRegularUser(User $user): bool
-    {
-        return $user->role_id === 2; // ROLE_USER
-    }
 }

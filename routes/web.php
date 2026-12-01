@@ -2,88 +2,92 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Pet;
 use App\Http\Controllers\PetController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ArticleController;
-use App\Http\Controllers\TypeController;
-use App\Http\Controllers\TagController;
 use App\Http\Controllers\AuthController;
 
-// ==================== ПУБЛИЧНЫЕ МАРШРУТЫ ====================
 
-// Главная страница
 Route::get('/', function () {
     return view('index');
 })->name('home');
 
-// Статьи (используем префикс 'blog')
-Route::resource('blog', ArticleController::class)
-    ->parameters(['blog' => 'article'])
-    ->names([
-        'index' => 'articles.index',
-        'show'  => 'articles.show',
-        'create'=> 'articles.create',
-        'store' => 'articles.store',
-    ]);
 
-    
-// Справочники
-Route::get('/types', [TypeController::class, 'index'])->name('types.index');
-Route::get('/tags', [TagController::class, 'index'])->name('tags.index');
-
-// Аутентификация (только для гостей)
 Route::middleware('guest')->group(function () {
-    Route::post('/login', [AuthController::class, 'login'])->name('login');
+    Route::get('/login', function () {
+        return redirect()->route('home')->with('openLoginModal', true);
+    })->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
     Route::post('/register', [AuthController::class, 'register'])->name('register');
 });
 
-// ==================== ЗАЩИЩЕННЫЕ МАРШРУТЫ (требуют авторизации) ====================
 
 Route::middleware('auth')->group(function () {
     
-    // Выход из системы
-    Route::post('/logout', function () {
-        Auth::logout();
-        request()->session()->invalidate();
-        request()->session()->regenerateToken();
-        return redirect('/');
-    })->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Главная страница после входа
     Route::get('/main', function () {
-        return view('main'); 
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+
+        // Берем всех живых питомцев пользователя (включая тех, у кого is_alive еще не заполнен/null)
+        $alivePets = $user->pets->filter(fn ($pet) => $pet->is_alive !== false);
+
+        // Выбираем случайного питомца при каждом обновлении страницы
+        $widgetPet = $alivePets->isNotEmpty() ? $alivePets->random() : null;
+
+        $daysTogether = 0;
+        if ($widgetPet && $widgetPet->date_of_birth) {
+            $daysTogether = (int) $widgetPet->date_of_birth->startOfDay()->diffInDays(now()->startOfDay());
+        }
+
+        return view('main', compact('user', 'widgetPet', 'daysTogether'));
     })->name('main');
 
-    // Профиль пользователя
     Route::get('/profile', function () {
         $user = Auth::user();
         return view('profiles.profile', compact('user'));
     })->name('profile');
 
-    // Обновление профиля пользователя (добавьте эту строку)
-    Route::put('/profile/{id}', [App\Http\Controllers\ProfileController::class, 'update'])
+    Route::put('/profile/{id}', [ProfileController::class, 'update'])
         ->name('profile.update');
 
-    // Профиль питомца
-    Route::get('/pet-profile', function () {
-        return view('profiles.petprofile');
+    Route::get('/pet-profile/{pet}', function (Pet $pet) {
+        $pet->load(['type', 'photos', 'things']);
+        return view('profiles.petprofile', compact('pet'));
     })->name('pet.profile');
 
-    // Регистрация питомца
+    Route::post('/pets/{pet}/photos', [PetController::class, 'storePhoto'])
+    ->name('pets.photos.store');
+
+    Route::delete('/pets/{pet}/photos/{photo}', [PetController::class, 'destroyPhoto'])
+    ->name('pets.photos.destroy');
+
+    Route::patch('/pets/{pet}/memorialize', [PetController::class, 'memorialize'])
+    ->name('pets.memorialize');
+
+    Route::get('/pets/{pet}/recommendations', [PetController::class, 'recommendations'])
+    ->name('pets.recommendations');
+
+    Route::post('/pets/{pet}/recommendations', [PetController::class, 'storeRecommendations'])
+    ->name('pets.recommendations.store');
+
+
     Route::get('/pet-register', [PetController::class, 'create'])->name('petreg');
+    Route::resource('pets', PetController::class)->only(['index', 'create', 'store', 'show', 'update']);
 
-    // CRUD для питомцев
-    Route::resource('pets', PetController::class);
+    Route::get('/blog/create', [ArticleController::class, 'create'])->name('articles.create');
+    Route::post('/blog', [ArticleController::class, 'store'])->name('articles.store');
+    Route::post('/blog/{article}/rate', [ArticleController::class, 'rate'])->name('articles.rate');
 
-    Route::post('/blog/{article}/rate', [ArticleController::class, 'rate'])
-    ->name('articles.rate');
-    // ==================== МОДЕРАЦИЯ СТАТЕЙ (Админ) ====================
-    
-    // Страница списка статей на модерацию
-    Route::get('/blog/admin/pending', [ArticleController::class, 'pending'])
-        ->name('articles.pending');
-
-    // Одобрение статьи
-    Route::patch('/blog/admin/{article}/approve', [ArticleController::class, 'approve'])
-        ->name('articles.approve');
+    Route::middleware('admin')->group(function () {
+        Route::patch('/blog/admin/{article}/approve', [ArticleController::class, 'approve'])
+            ->name('articles.approve');
+    });
 });
+
+
+Route::get('/blog', [ArticleController::class, 'index'])->name('articles.index');
+Route::get('/blog/{article}', [ArticleController::class, 'show'])->name('articles.show');

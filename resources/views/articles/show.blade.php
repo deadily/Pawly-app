@@ -13,7 +13,7 @@
         <header class="container">
             <div class="header-content">
                 <div class="logo-container">
-                    <a href="{{ route('home') }}">
+                    <a href="{{ route('main') }}">
                         <img src="{{ asset('img/logo.svg') }}" alt="Pawly" class="logo-img">
                     </a>
                 </div>
@@ -32,7 +32,6 @@
             @if($article->banner_photo_url)
                 <img src="{{ $article->banner_photo_url }}" alt="{{ $article->title }}" class="hero-img">
             @else
-                {{-- Заглушка, если картинки нет --}}
                 <img src="{{ asset('img/cat-4.png') }}" alt="Нет изображения" class="hero-img">
             @endif
         </section>
@@ -92,7 +91,6 @@
                 cursor: pointer;
                 transition: filter 0.2s ease, transform 0.15s ease;
             }
-            /* Затемнение лапок при наведении или после оценки */
             .rating-bar .paw-icon.hovered,
             .rating-bar .paw-icon.active {
                 filter: brightness(0.55) saturate(1.6);
@@ -110,7 +108,6 @@
             const avgText = document.getElementById('avg-rating-text');
             let currentRating = parseInt(ratingBar.dataset.current) || 0;
 
-            // Функция подсветки лапок до нужного числа
             function highlightPaws(count, className) {
                 paws.forEach(paw => {
                     const val = parseInt(paw.dataset.value);
@@ -119,20 +116,17 @@
             }
 
             paws.forEach(paw => {
-                // При наведении затемняем все лапки от 1 до текущей
                 paw.addEventListener('mouseenter', () => {
                     const hoverVal = parseInt(paw.dataset.value);
                     paws.forEach(p => p.classList.remove('active'));
                     highlightPaws(hoverVal, 'hovered');
                 });
 
-                // При уводе мыши возвращаем сохраненную оценку
                 paw.addEventListener('mouseleave', () => {
                     paws.forEach(p => p.classList.remove('hovered'));
                     highlightPaws(currentRating, 'active');
                 });
 
-                // При клике отправляем оценку на сервер
                 paw.addEventListener('click', async () => {
                     const selectedRating = parseInt(paw.dataset.value);
 
@@ -169,9 +163,7 @@
         <footer class="container footer">
             <div class="footer-content">
                 <div class="footer-left">
-                    <a href="#">
-                        <img src="{{ asset('img/google.svg') }}" alt="G">
-                    </a>                  
+                                   
                 </div>
                 <div class="copyright">©Pawly {{ date('Y') }}</div>
             </div>

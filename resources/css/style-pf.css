@@ -403,3 +403,6 @@ body {
         order: 2;
     }
 }
+.pet-card.memorial-pet {
+    filter: grayscale(100%);
+}

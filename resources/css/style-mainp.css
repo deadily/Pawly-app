@@ -168,7 +168,7 @@ header {
 
 .article {
     background-color: rgba(224, 241, 250, 0.8);
-    padding: 80px 0 120px 0;
+    padding: 80px 20px 120px 20px;
     overflow: hidden;
 }
 
@@ -185,50 +185,14 @@ header {
     color: #111;
 }
 
-.article-slider-container {
-    position: relative;
-    width: 100%;
+/* Новый контейнер вместо слайдера */
+.article-cards-row {
     display: flex;
     justify-content: center;
-}
-
-.article-grid {
     align-items: center;
-    z-index: 10;
-    position: relative;
-}
-
-.arrow-container {
-    display: flex;
-    align-items: center;
-    z-index: 20;
-    position: relative;
-}
-
-.arrow-container.left {
-    grid-column: 3 / span 1;
-    justify-content: center;
-}
-
-.arrow-container.right {
-    grid-column: 8 / span 1;
-    justify-content: center;
-}
-
-.arrow-icon {
-    width: 40px;
-    cursor: pointer;
-    filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
-}
-
-.arrow-icon:hover{
-    transform: scale(1.2);
-    transition: 0.5s;
-}
-
-.center-card {
-    grid-column: 4 / span 4;
-    width: 500px;
+    gap: 50px; /* Расстояние между карточками — регулируйте по вкусу */
+    max-width: 1560px;
+    margin: 0 auto;
 }
 
 .article-card {
@@ -238,18 +202,38 @@ header {
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    height: 260px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Легкий эффект при наведении, раз это теперь просто карточки */
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Центральная карточка — самая крупная */
+.center-card {
+    width: 500px;
+    height: 270px;
+    z-index: 2;
+}
+
+/* Боковые карточки — чуть больше, чем было (было 0.9 от 500px = 450px), но меньше центральной */
+.side-card {
+    width: 465px;
+    height: 245px;
+    opacity: 0.95;
 }
 
 .article-card img.pet-img {
-    width: 50%;
+    width: 48%;
     height: 100%;
     object-fit: cover;
 }
 
 .article-content {
-    width: 50%;
-    padding: 20px 30px;
+    width: 52%;
+    padding: 20px 24px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -257,10 +241,14 @@ header {
 }
 
 .article-content h3 {
-    font-size: 24px;
+    font-size: 22px;
     text-decoration: underline;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     font-weight: normal;
+}
+
+.side-card .article-content h3 {
+    font-size: 20px;
 }
 
 .article-content p {
@@ -269,24 +257,20 @@ header {
     color: #333;
 }
 
-.side-card {
-    position: absolute;
-    top: 0;
-    width: 500px;
-    z-index: 1;
-    opacity: 0.9;
-    transform: scale(0.9);
-    transition: all 0.3s ease;
+.side-card .article-content p {
+    font-size: 13px;
 }
 
-.side-left {
-    right: 50%;
-    margin-right: 480px;
-}
-
-.side-right {
-    left: 50%;
-    margin-left: 480px;
+/* Адаптив под планшеты и телефоны, чтобы карточки не сжимались */
+@media (max-width: 1350px) {
+    .article-cards-row {
+        flex-wrap: wrap;
+    }
+    .side-card, .center-card {
+        width: 100%;
+        max-width: 500px;
+        height: 260px;
+    }
 }
 
 .footer {
@@ -745,4 +729,62 @@ header {
         margin: 0;
         display: flex;
     }
+}
+
+/* ==================== ВИДЖЕТ "ВЫ ВМЕСТЕ УЖЕ N ДНЕЙ" ==================== */
+
+.promo-card.together-widget-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 36px 32px;
+    min-height: 270px;
+    background: rgba(224, 241, 250, 0.72);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+}
+
+.together-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    line-height: 1.25;
+    color: #111111;
+    margin-bottom: 28px;
+}
+
+.together-avatars-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 280px;
+    gap: 12px;
+}
+
+.together-avatar-link {
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.together-avatar-link:hover {
+    transform: scale(1.08);
+}
+
+.together-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: block;
+}
+
+.together-dashed-line {
+    flex-grow: 1;
+    height: 0;
+    border-top: 3px dashed #ffffff;
 }

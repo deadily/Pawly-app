@@ -3,23 +3,27 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Type;
-use App\Models\User;
-use App\Models\PetPhoto;
-use App\Models\Thing;
 
 class Pet extends Model
 {
+    protected $primaryKey = 'petID';
+    public const UPDATED_AT = null;
+
     protected $fillable = [
-        'type_id', 'breed', 'name', 'nickname', 
-        'date_of_birth', 'date_of_adoption', 
-        'is_alive', 'pet_avatar_url'
+        'type_id',
+        'breed',
+        'name',
+        'nickname',
+        'date_of_birth',
+        'date_of_adoption',
+        'is_alive',
+        'pet_avatar_url',
     ];
 
     protected $casts = [
-        'date_of_birth' => 'date',
+        'date_of_birth'    => 'date',
         'date_of_adoption' => 'date',
-        'is_alive' => 'boolean',
+        'is_alive'         => 'boolean',
     ];
 
     public function type()
@@ -29,8 +33,14 @@ class Pet extends Model
 
     public function owner()
     {
-        return $this->belongsToMany(User::class, 'user_pets', 'pet_id', 'user_id')
-                    ->withTimestamps();
+        return $this->belongsToMany(
+            User::class,
+            'user_pets',
+            'pet_id',
+            'user_id',
+            'petID',
+            'userID'
+        );
     }
 
     public function photos()
@@ -40,7 +50,13 @@ class Pet extends Model
 
     public function things()
     {
-        return $this->belongsToMany(Thing::class, 'pet_things', 'pet_id', 'thing_id')
-                    ->withTimestamps();
+        return $this->belongsToMany(
+            Thing::class,
+            'pet_things',
+            'pet_id',
+            'thing_id',
+            'petID',
+            'thingID'
+        );
     }
 }

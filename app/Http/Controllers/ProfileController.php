@@ -2,21 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
+use App\Validators\ProfileValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ProfileController extends Controller
 {
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->userID . ',userID',
-        ]);
+        if ($user->userID !== $id) {
+            abort(403, 'Нельзя изменять чужой профиль.');
+        }
+
+        $validated = ProfileValidator::validateUpdate($request->all(), $user->userID);
 
         $user->update($validated);
 
