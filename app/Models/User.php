@@ -4,13 +4,10 @@ namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Models\Article;
-use App\Models\Pet;
 
 /**
  * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Pet[] $pets
  */
-
 class User extends Authenticatable
 {
     use Notifiable;
@@ -21,10 +18,10 @@ class User extends Authenticatable
     protected $primaryKey = 'userID';
 
     protected $fillable = [
-        'name', 
-        'email', 
-        'password_hash', 
-        'role_id'
+        'name',
+        'email',
+        'password_hash',
+        'role_id',
     ];
 
     protected $hidden = [
@@ -38,6 +35,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function getAuthPassword(): string
+    {
+        return $this->password_hash;
+    }
+
     public function isAdmin(): bool
     {
         return $this->role_id === self::ROLE_ADMIN;
@@ -45,12 +47,12 @@ class User extends Authenticatable
 
     public function role()
     {
-        return $this->belongsTo(Role::class, 'role_id');
+        return $this->belongsTo(Role::class, 'role_id', 'roleID');
     }
 
     public function articles()
     {
-        return $this->hasMany(Article::class, 'user_id');
+        return $this->hasMany(Article::class, 'user_id', 'userID');
     }
 
     public function pets()

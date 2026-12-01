@@ -20,7 +20,7 @@ class ArticleValidator
             'content.min'        => 'Текст статьи слишком короткий (минимум 10 символов).',
             'tag_id.exists'      => 'Выбранный тег не существует.',
             'banner_photo.image' => 'Файл должен быть изображением.',
-            'banner_photo.mimes' => 'Допустимые форматы: JPG, PNG, WEBP.',
+            'banner_photo.mimes' => 'Допустимые форматы: PNG.',
             'banner_photo.max'   => 'Размер картинки не должен превышать 5 МБ.',
         ])->validate();
     }

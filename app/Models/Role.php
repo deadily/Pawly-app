@@ -6,10 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model
 {
+    protected $primaryKey = 'roleID';
+    public $timestamps = false;
+
     protected $fillable = ['name'];
 
     public function users()
     {
-        return $this->hasMany(User::class, 'role_id');
+        return $this->hasMany(User::class, 'role_id', 'roleID');
     }
 }

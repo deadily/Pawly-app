@@ -9,5 +9,5 @@ class Type extends Model
     protected $primaryKey = 'typeID';
     public $timestamps = false;
 
-    protected $fillable = ['name', 'icon_url'];
+    protected $fillable = ['name'];
 }

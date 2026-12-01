@@ -13,7 +13,7 @@ class ProfileController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        if ($user->userID !== $id) {
+        if ((int) $user->userID !== $id) {
             abort(403, 'Нельзя изменять чужой профиль.');
         }
 

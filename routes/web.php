@@ -55,9 +55,14 @@ Route::middleware('auth')->group(function () {
         ->name('profile.update');
 
     Route::get('/pet-profile/{pet}', function (Pet $pet) {
+        if (! $pet->owner()->where('users.userID', Auth::id())->exists()) {
+            abort(403);
+        }
+
         $pet->load(['type', 'photos', 'things']);
         return view('profiles.petprofile', compact('pet'));
     })->name('pet.profile');
+
 
     Route::post('/pets/{pet}/photos', [PetController::class, 'storePhoto'])
     ->name('pets.photos.store');

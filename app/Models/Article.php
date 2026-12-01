@@ -9,10 +9,14 @@ class Article extends Model
     public $timestamps = false;
 
     protected $primaryKey = 'articleID';
-     
+
     protected $fillable = [
-        'user_id', 'title', 'content', 
-        'banner_photo_url', 'tag_id', 'is_approved' 
+        'user_id',
+        'title',
+        'content',
+        'banner_photo_url',
+        'tag_id',
+        'is_approved',
     ];
 
     public function scopeApproved($query)
@@ -22,7 +26,7 @@ class Article extends Model
 
     public function author()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class, 'user_id', 'userID');
     }
 
     public function tag()
