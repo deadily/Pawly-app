@@ -69,15 +69,8 @@
                                 <img src="{{ asset('img/cat-10.png') }}" alt="Kitten"> 
                             </div>
                             <div class="promo-text">
-                                Завести кошку — значит научиться находить счастье в мелочах: в утреннем приветствии, в солнечных пятнах на полу и в бесстыдном захвате твоего рабочего места.
+                                Завести кошку — значит научиться находить счастье в мелочах: в утреннем приветствии или в бесстыдном захвате твоего рабочего места.
                             </div>
-                        </div>
-                        <div class="slider-dots">
-                            <span class="dot active"></span>
-                            <span class="dot"></span>
-                            <span class="dot"></span>
-                            <span class="dot"></span>
-                            <span class="dot"></span>
                         </div>
                     @endif
                 </div>
@@ -86,7 +79,7 @@
 
         <section class="article">
             <div class="grid-wrapper article-header">
-                <h2>Цитаты дня</h2>
+                <h2>Интересные факты</h2>
             </div>
             
             <div class="article-cards-row">

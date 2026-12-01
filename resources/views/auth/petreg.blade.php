@@ -15,26 +15,17 @@
                 @csrf
 
                 <div class="section-title">Выберите вид питомца</div>
-                <div class="subtitle">На данный момент многие виды животных находятся в разработке</div>
-
-                @php
-                    $defaultIcons = [
-                        'Кошка'   => 'img/icon-1.svg',
-                        'Собака'  => 'img/icon-2.svg',
-                        'Хомяк'   => 'img/icon-3.svg',
-                        'Попугай' => 'img/icon-4.svg',
-                        'Кролик'  => 'img/icon-5.svg',
-                    ];
-                @endphp
+                <div class="subtitle">На данный момент многие виды животных находятся в разработке</div>    
 
                 <div class="pet-grid">
                     @foreach($types as $type)
                         @php
                             $isCat = mb_strtolower(trim($type->name)) === 'кошка';
                             $typeId = $type->typeID ?? $type->id;
+                            $iconNumber = min($loop->iteration, 6);
                             $iconPath = $type->icon_url 
                                 ? asset($type->icon_url) 
-                                : asset($defaultIcons[$type->name] ?? 'img/icon-1.svg');
+                                : asset("img/icon-{$iconNumber}.svg");
                         @endphp
 
                         <label class="pet-option {{ $isCat ? 'pet-option-active' : 'pet-option-disabled' }}" 
