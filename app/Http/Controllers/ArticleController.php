@@ -17,7 +17,7 @@ class ArticleController extends Controller
 
     public function index(Request $request)
     {
-        $filters = $request->only(['search', 'tag', 'species']);
+        $filters = $request->only(['search', 'tag']);
 
         $articles = $this->articleService->getPaginatedApproved(4, $filters);
         $pendingArticles = $this->articleService->getPendingForAdmin();
@@ -60,6 +60,14 @@ class ArticleController extends Controller
 
         return redirect()->back()->with('success', 'Статья одобрена!');
     }
+
+    public function reject(Article $article)
+    {
+        $this->articleService->rejectArticle($article);
+
+        return redirect()->back()->with('success', 'Заявка отклонена и удалена.');
+    }
+
 
     public function rate(Request $request, Article $article)
     {

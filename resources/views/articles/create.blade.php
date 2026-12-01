@@ -56,8 +56,8 @@
 
             <div class="form-group">
                 <label for="tag_id">Тег</label>
-                <select name="tag_id" id="tag_id" class="form-control">
-                    <option value="">Без тега</option>
+                <select name="tag_id" id="tag_id" class="form-control" required>
+                    <option value="" disabled @selected(!old('tag_id'))>Выберите тег</option>
                     @foreach($tags as $tag)
                         <option value="{{ $tag->getKey() }}" @selected(old('tag_id') == $tag->getKey())>
                             {{ $tag->name }}
@@ -71,7 +71,6 @@
                 <label for="banner_photo" class="file-upload-box" id="upload-box">
                     <input type="file" name="banner_photo" id="banner_photo" accept="image/*" hidden>
                     <div class="upload-placeholder" id="upload-placeholder">
-                        <span class="upload-icon">📷</span>
                         <span>Нажмите, чтобы выбрать изображение (JPG, PNG, WEBP до 5 МБ)</span>
                     </div>
                     <img id="image-preview" src="" alt="Предпросмотр" class="image-preview" style="display: none;">

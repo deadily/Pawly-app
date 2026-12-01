@@ -32,10 +32,7 @@ Route::middleware('auth')->group(function () {
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        // Берем всех живых питомцев пользователя (включая тех, у кого is_alive еще не заполнен/null)
         $alivePets = $user->pets->filter(fn ($pet) => $pet->is_alive !== false);
-
-        // Выбираем случайного питомца при каждом обновлении страницы
         $widgetPet = $alivePets->isNotEmpty() ? $alivePets->random() : null;
 
         $daysTogether = 0;
@@ -53,6 +50,9 @@ Route::middleware('auth')->group(function () {
 
     Route::put('/profile/{id}', [ProfileController::class, 'update'])
         ->name('profile.update');
+
+    Route::delete('/profile/{id}', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
 
     Route::get('/pet-profile/{pet}', function (Pet $pet) {
         if (! $pet->owner()->where('users.userID', Auth::id())->exists()) {
@@ -83,16 +83,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/pet-register', [PetController::class, 'create'])->name('petreg');
     Route::resource('pets', PetController::class)->only(['index', 'create', 'store', 'show', 'update']);
 
+    Route::get('/blog', [ArticleController::class, 'index'])->name('articles.index');
     Route::get('/blog/create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/blog', [ArticleController::class, 'store'])->name('articles.store');
+    Route::get('/blog/{article}', [ArticleController::class, 'show'])->name('articles.show');
     Route::post('/blog/{article}/rate', [ArticleController::class, 'rate'])->name('articles.rate');
 
     Route::middleware('admin')->group(function () {
         Route::patch('/blog/admin/{article}/approve', [ArticleController::class, 'approve'])
             ->name('articles.approve');
+        Route::delete('/blog/admin/{article}/reject', [ArticleController::class, 'reject'])
+            ->name('articles.reject');
     });
 });
-
-
-Route::get('/blog', [ArticleController::class, 'index'])->name('articles.index');
-Route::get('/blog/{article}', [ArticleController::class, 'show'])->name('articles.show');

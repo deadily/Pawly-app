@@ -369,3 +369,52 @@ header {
         padding: 20px;
     }
 }
+
+.is-hidden {
+    display: none;
+}
+
+.header-auth-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-mod-link {
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.user-welcome-text {
+    margin-right: 10px;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.header-logout-form {
+    margin: 0;
+    display: inline-block;
+}
+
+.header-logout-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    padding: 0;
+    margin-left: 15px;
+}
+
+.header-login-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    display: flex;
+    align-items: center;
+}

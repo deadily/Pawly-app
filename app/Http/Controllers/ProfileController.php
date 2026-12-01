@@ -23,4 +23,24 @@ class ProfileController extends Controller
 
         return back()->with('success', 'Профиль успешно обновлен!');
     }
+
+    public function destroy(Request $request, int $id)
+    {
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+
+        if ((int) $user->userID !== $id) {
+            abort(403, 'Нельзя удалить чужой профиль.');
+        }
+
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        $user->pets()->detach();
+        $user->articles()->delete();
+        $user->delete();
+
+        return redirect()->route('home');
+    }
 }

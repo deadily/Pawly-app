@@ -14,7 +14,7 @@ class Article extends Model
         'user_id',
         'title',
         'content',
-        'banner_photo_url',
+        'banner_photo',
         'tag_id',
         'is_approved',
     ];

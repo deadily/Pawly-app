@@ -58,4 +58,13 @@ class PetValidator
         ])->validate();
     }
 
+    public static function validateRecommendations(array $data): array
+    {
+        return Validator::make($data, [
+            'thing_ids'   => ['nullable', 'array', 'max:4'],
+            'thing_ids.*' => ['integer', 'exists:things,thingID'],
+        ])->validate();
+    }
+
+
 }

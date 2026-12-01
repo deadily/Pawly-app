@@ -280,3 +280,56 @@ h1 {
         width: 30px;
     }
 }
+
+.is-hidden {
+    display: none !important;
+}
+
+.pet-option-active {
+    cursor: pointer;
+}
+
+.pet-option-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(100%);
+    pointer-events: none;
+}
+
+.error-msg {
+    color: red;
+    font-size: 0.85em;
+}
+
+.photo-upload {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 2px dashed #8CC5EA;
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 130px;
+}
+
+.pet-preview-img {
+    max-width: 110px;
+    max-height: 110px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
+
+.upload-hint {
+    font-size: 0.78em;
+    color: #777;
+    margin-top: 4px;
+}
+
+.file-name-display {
+    font-size: 0.8em;
+    margin-top: 5px;
+    color: #333;
+}

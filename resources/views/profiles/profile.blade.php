@@ -4,23 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pawly - Профиль пользователя</title>
-    @vite(['resources/css/style-pf.css']) 
+    @vite(['resources/css/style-pf.css', 'resources/js/app.js'])
 </head>
 <body>
-
     <div class="main-container">
-
         <header class="header">
             <div class="logo-container">
                 <a href="{{ route('main') }}">
                     <img src="{{ asset('img/logo.svg') }}" alt="Pawly" class="logo-img">
                 </a>
             </div>
-            <nav class="top-nav" style="display: flex; align-items: center; gap: 20px;">
+            <nav class="top-nav profile-top-nav">
                 <span class="nav-text">Пользователь</span>
-                <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+                <form action="{{ route('logout') }}" method="POST" class="logout-form">
                     @csrf
-                    <button type="submit" class="btn btn-red" style="padding: 8px 16px; cursor: pointer;">
+                    <button type="submit" class="btn btn-red logout-btn">
                         Выйти
                     </button>
                 </form>
@@ -33,7 +31,6 @@
         </a>
 
         @isset($user)
-            
             <section class="blue-card user-info-section">
                 <div class="avatar-container">
                     <div class="avatar-placeholder">
@@ -43,14 +40,14 @@
                 </div>
 
                 @if(session('success'))
-                    <div style="background: #e6f7ed; color: #2e7d32; padding: 12px 18px; border-radius: 12px; margin-bottom: 15px; text-align: center;">
+                    <div class="flash-success">
                         {{ session('success') }}
                     </div>
                 @endif
 
                 @if($errors->any())
-                    <div style="background: #fff0f0; color: #c62828; padding: 12px 18px; border-radius: 12px; margin-bottom: 15px;">
-                        <ul style="margin: 0; padding-left: 20px;">
+                    <div class="flash-error">
+                        <ul class="flash-error-list">
                             @foreach($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
@@ -74,21 +71,25 @@
 
                     <div class="buttons-row">
                         <button type="submit" class="btn btn-blue">Изменить данные</button>
-                        <button type="button" class="btn btn-red" onclick="confirmDelete()">Удалить пользователя</button>
+                        <button type="submit" form="delete-profile-form" class="btn btn-red">Удалить пользователя</button>
                     </div>
+                </form>
+
+                <form action="{{ route('profile.destroy', $user->userID) }}" method="POST" id="delete-profile-form">
+                    @csrf
+                    @method('DELETE')
                 </form>
             </section>
 
             <section class="blue-card pets-section">
-                
                 <div class="pet-slot add-slot">
                     <div class="add-box">
                         <a href="{{ route('petreg') }}">
                             <img src="{{ asset('img/plus.svg') }}" alt="Добавить" class="add">
                         </a>
                     </div>
-                    <a href="{{ route('petreg') }}" style="text-decoration: none;">
-                        <button class="btn-white-pill">Добавить питомца</button>
+                    <a href="{{ route('petreg') }}" class="add-pet-link">
+                        <button type="button" class="btn-white-pill">Добавить питомца</button>
                     </a>
                 </div>
 
@@ -106,11 +107,9 @@
                     <div class="pet-slot empty-slot"></div>
                     <div class="pet-slot empty-slot"></div>
                 @endforelse
-
             </section>
-
         @else
-            <div class="error-message" style="text-align:center; padding: 20px;">
+            <div class="error-message">
                 <p>Ошибка загрузки профиля. Данные пользователя недоступны.</p>
                 <a href="{{ route('login') }}">Войти в аккаунт</a>
             </div>
@@ -118,23 +117,10 @@
 
         <footer class="footer">
             <div class="footer-content">
-                <div class="footer-left">
-                    
-                </div>
+                <div class="footer-left"></div>
                 <div class="copyright">©Pawly {{ date('Y') }}</div>
             </div>
         </footer>
-
     </div>
-
-    <script>
-        function confirmDelete() {
-            if(confirm('Вы уверены, что хотите удалить аккаунт? Это действие нельзя отменить.')) {
-                alert('Функция удаления пока не реализована');
-            }
-        }
-    </script>
-
-    
 </body>
 </html>

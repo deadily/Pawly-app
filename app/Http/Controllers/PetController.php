@@ -16,12 +16,6 @@ class PetController extends Controller
         private PetService $petService
     ) {}
 
-    public function index()
-    {
-        $pets = Pet::with(['type', 'photos'])->latest()->paginate(12);
-        return view('pets.index', compact('pets'));
-    }
-
     public function create()
     {
         return view('auth.petreg', ['types' => Type::all()]);
@@ -39,12 +33,6 @@ class PetController extends Controller
 
         return redirect()->route('profile')
             ->with('success', 'Питомец успешно зарегистрирован!');
-    }
-
-    public function show(Pet $pet)
-    {
-        $pet->load(['type', 'photos', 'things']);
-        return view('pets.show', compact('pet'));
     }
 
     public function update(Request $request, Pet $pet)
@@ -104,10 +92,7 @@ class PetController extends Controller
     {
         $this->authorizeOwner($pet);
 
-        $validated = $request->validate([
-            'thing_ids'   => ['nullable', 'array', 'max:4'],
-            'thing_ids.*' => ['integer', 'exists:things,thingID'],
-        ]);
+        $validated = PetValidator::validateRecommendations($request->all());
 
         $pet->things()->sync($validated['thing_ids'] ?? []);
 

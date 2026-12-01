@@ -4,16 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pawly - Профиль</title>
-    
-
     @vite(['resources/css/style-mainp.css', 'resources/js/app.js'])
 </head>
 <body>
-
     <div class="background-image"></div>
 
     <div class="layout-wrapper">
-        
         <header>
             <div class="grid-wrapper header-grid">
                 <div class="logo-container">
@@ -34,7 +30,6 @@
                 <div class="cat-promo-block">
                     @if($widgetPet)
                         @php
-                            // Правильное склонение слова "день"
                             $n = abs($daysTogether) % 100;
                             $n1 = $n % 10;
                             if ($n > 10 && $n < 20) {
@@ -69,7 +64,6 @@
                             </div>
                         </div>
                     @else
-                        {{-- Обычный блок с котиком, если живых питомцев еще нет --}}
                         <div class="promo-card">
                             <div class="promo-img-container">
                                 <img src="{{ asset('img/cat-10.png') }}" alt="Kitten"> 
@@ -122,7 +116,6 @@
             </div>
         </section>
 
-
         <footer class="footer" id="about">
             <div class="grid-wrapper footer-grid">
                 <div class="cat-area">
@@ -141,9 +134,7 @@
                     <img src="{{ asset('img/dog.png') }}" alt="Dog Drawing" class="dog-decoration">
                 </div>
                 
-                <div class="footer-bottom-left">
-                    
-                </div>
+                <div class="footer-bottom-left"></div>
                 <div class="footer-bottom-center">
                     <span class="copyright">©Pawly {{ date('Y') }}</span>
                 </div>
@@ -152,8 +143,6 @@
                 </div>
             </div>
         </footer>
-
     </div>
-
 </body>
 </html>

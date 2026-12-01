@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pawly - Статьи</title>
-    
     @vite(['resources/css/style-blog.css', 'resources/js/app.js'])
 </head>
 <body>
@@ -31,7 +30,7 @@
             $activeTag = request('tag');
         @endphp
 
-        <div class="controls-wrapper" style="position: relative; margin-bottom: 40px;">
+        <div class="controls-wrapper">
             <form action="{{ route('articles.index') }}" method="GET" class="controls-row search-filter-form">
                 @if($activeTag)
                     <input type="hidden" name="tag" value="{{ $activeTag }}">
@@ -53,7 +52,7 @@
                 </div>
             </form>
 
-            <div class="filter-dropdown-card" id="filter-dropdown" style="display: none;">
+            <div class="filter-dropdown-card is-hidden" id="filter-dropdown">
                 <div class="filter-header">
                     <button type="button" class="filter-close-burger" id="filter-close-btn">
                         <img src="{{ asset('img/burger.svg') }}" alt="Close">
@@ -78,7 +77,7 @@
                             @endphp
                             <li>
                                 <a href="{{ $url }}" class="filter-link {{ $isSelected ? 'active' : '' }}">
-                                    {{ mb_strtolower($tag->name) }}
+                                    {{ $tag->name }}
                                 </a>
                             </li>
                         @endforeach
@@ -87,43 +86,18 @@
             </div>
         </div>
 
-        <script>
-            const filterBtn = document.getElementById('filter-toggle-btn');
-            const filterCloseBtn = document.getElementById('filter-close-btn');
-            const filterDropdown = document.getElementById('filter-dropdown');
-
-            filterBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                filterDropdown.style.display = filterDropdown.style.display === 'none' ? 'block' : 'none';
-            });
-
-            filterCloseBtn.addEventListener('click', () => {
-                filterDropdown.style.display = 'none';
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!filterDropdown.contains(e.target) && !filterBtn.contains(e.target)) {
-                    filterDropdown.style.display = 'none';
-                }
-            });
-        </script>
-
-
-
         <div class="articles-list">
             @forelse($articles as $article)
-                <article class="article-card">
-                    <div class="card-image-wrapper">
-                        @if($article->banner_photo_url)
-                            <img src="{{ $article->banner_photo_url }}" alt="{{ $article->title }}" class="card-img">
-                        @else
-                            <img src="{{ asset('img/cat-1.png') }}" alt="Article Image" class="card-img">
-                        @endif
-                    </div>
+                <article class="article-card {{ !$article->banner_photo ? 'no-image' : '' }}">
+                    @if($article->banner_photo)
+                        <div class="card-image-wrapper">
+                            <img src="{{ $article->banner_photo }}" alt="{{ $article->title }}" class="card-img">
+                        </div>
+                    @endif
                     <div class="card-content">
                         <h3>{{ $article->title }}</h3>
                         <p>{{ Str::limit($article->content, 150) }}</p>
-                        <a href="{{ route('articles.show', $article) }}" class="read-more" style="text-decoration: none; color: inherit;">
+                        <a href="{{ route('articles.show', $article) }}" class="read-more">
                             <span>Читать</span>
                             <img src="{{ asset('img/arrow-right.svg') }}" alt="->" class="read-arrow">
                         </a>
@@ -136,14 +110,12 @@
 
         @if ($articles->hasPages())
             <div class="custom-pagination">
-                {{-- Кнопка "Назад" --}}
                 @if ($articles->onFirstPage())
                     <span class="page-btn disabled">←</span>
                 @else
                     <a href="{{ $articles->previousPageUrl() }}" class="page-btn">←</a>
                 @endif
 
-                {{-- Номера страниц --}}
                 @foreach ($articles->getUrlRange(1, $articles->lastPage()) as $page => $url)
                     @if ($page == $articles->currentPage())
                         <span class="page-btn active">{{ $page }}</span>
@@ -152,7 +124,6 @@
                     @endif
                 @endforeach
 
-                {{-- Кнопка "Вперед" --}}
                 @if ($articles->hasMorePages())
                     <a href="{{ $articles->nextPageUrl() }}" class="page-btn">→</a>
                 @else
@@ -184,33 +155,31 @@
                 </div>
             @endauth
         </div>
+
         @can('view-admin')
-            <div class="admin-moderation-window" style="border: 2px solid #8CC5EA; background: #f8fcff; padding: 24px; border-radius: 15px; margin-top: 30px;">
-                <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: normal; margin: 0 0 20px 0;">
+            <div class="admin-moderation-window">
+                <h3 class="admin-moderation-title">
                     Заявки на публикацию ({{ $pendingArticles->count() }})
                 </h3>
 
                 @if($pendingArticles->isEmpty())
-                    <p style="color: #666;">Новых заявок нет.</p>
+                    <p class="admin-empty-text">Новых заявок нет.</p>
                 @else
-                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="admin-pending-list">
                         @foreach($pendingArticles as $pending)
-                            <div style="background: #fff; border: 1px solid rgba(167, 216, 243, 0.6); border-radius: 12px; padding: 18px; display: flex; gap: 20px; align-items: flex-start; box-shadow: 0 3px 10px rgba(0,0,0,0.03);">
-                                
-                                {{-- Превью картинки --}}
-                                @if($pending->banner_photo_url)
-                                    <img src="{{ $pending->banner_photo_url }}" alt="{{ $pending->title }}" 
-                                        style="width: 140px; height: 140px; object-fit: cover; border-radius: 10px; flex-shrink: 0;">
+                            <div class="admin-pending-card">
+                                @if($pending->banner_photo)
+                                    <img src="{{ $pending->banner_photo }}" alt="{{ $pending->title }}" class="admin-pending-img">
                                 @endif
 
-                                <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px;">
-                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;">
+                                <div class="admin-pending-body">
+                                    <div class="admin-pending-header">
                                         <div>
-                                            <strong style="font-size: 20px; color: #111;">{{ $pending->title }}</strong>
-                                            <div style="font-size: 14px; color: #666; margin-top: 4px;">
+                                            <strong class="admin-pending-title">{{ $pending->title }}</strong>
+                                            <div class="admin-pending-meta">
                                                 Автор: <strong>{{ $pending->author->name ?? 'Неизвестно' }}</strong>
                                                 @if($pending->tag)
-                                                    • Тег: <span style="background: #e8f4fc; padding: 2px 8px; border-radius: 6px; color: #2b6cb0;">{{ $pending->tag->name }}</span>
+                                                    • Тег: <span class="admin-pending-tag">{{ $pending->tag->name }}</span>
                                                 @endif
                                                 @if($pending->created_at)
                                                     • {{ \Carbon\Carbon::parse($pending->created_at)->format('d.m.Y H:i') }}
@@ -218,17 +187,22 @@
                                             </div>
                                         </div>
 
-                                        <form action="{{ route('articles.approve', $pending) }}" method="POST" style="flex-shrink: 0;">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button type="submit" style="background: #4caf50; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-family: 'Philosopher', sans-serif; font-size: 15px;">
-                                                Одобрить
-                                            </button>
-                                        </form>
+                                        <div class="admin-actions">
+                                            <form action="{{ route('articles.approve', $pending) }}" method="POST">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="btn-approve">Одобрить</button>
+                                            </form>
+
+                                            <form action="{{ route('articles.reject', $pending) }}" method="POST">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn-reject">Отклонить</button>
+                                            </form>
+                                        </div>
                                     </div>
 
-                                    {{-- Полный текст статьи --}}
-                                    <div style="background: #f9fcff; padding: 12px 15px; border-radius: 8px; border: 1px solid #eef5fa; font-size: 15px; line-height: 1.5; color: #222; word-break: break-word; margin-top: 6px;">
+                                    <div class="admin-pending-content">
                                         {!! nl2br(e($pending->content)) !!}
                                     </div>
                                 </div>

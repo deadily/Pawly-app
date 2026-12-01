@@ -11,19 +11,21 @@ class ArticleValidator
         return Validator::make($data, [
             'title'        => ['required', 'string', 'max:255'],
             'content'      => ['required', 'string', 'min:10'],
-            'tag_id'       => ['nullable', 'exists:tags,tagID'],
+            'tag_id'       => ['required', 'exists:tags,tagID'],
             'banner_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
         ], [
             'title.required'     => 'Укажите заголовок статьи.',
             'title.max'          => 'Заголовок не должен превышать 255 символов.',
             'content.required'   => 'Напишите текст статьи.',
             'content.min'        => 'Текст статьи слишком короткий (минимум 10 символов).',
+            'tag_id.required'    => 'Выберите тег для статьи.',
             'tag_id.exists'      => 'Выбранный тег не существует.',
             'banner_photo.image' => 'Файл должен быть изображением.',
-            'banner_photo.mimes' => 'Допустимые форматы: PNG.',
+            'banner_photo.mimes' => 'Допустимые форматы: JPG, PNG, WEBP.',
             'banner_photo.max'   => 'Размер картинки не должен превышать 5 МБ.',
         ])->validate();
     }
+
 
     public static function validateRate(array $data): array
     {

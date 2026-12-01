@@ -6,12 +6,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!overlay || !modalLogin || !modalRegister) return;
 
-    // Функция очистки всех сообщений об ошибках
     function clearErrors() {
-        document.querySelectorAll('.error-msg').forEach(el => el.remove());
+        document.querySelectorAll('.error-msg').forEach((el) => el.remove());
     }
 
-    // Открытие модалки Входа по клику
+    function openModal(type) {
+        overlay.style.display = 'block';
+        modalRegister.classList.remove('is-hidden');
+
+        if (type === 'login') {
+            modalLogin.style.display = 'flex';
+            modalRegister.style.display = 'none';
+        } else {
+            modalLogin.style.display = 'none';
+            modalRegister.style.display = 'flex';
+        }
+    }
+
+    function closeModals() {
+        clearErrors();
+        overlay.style.display = 'none';
+        modalLogin.style.display = 'none';
+        modalRegister.style.display = 'none';
+    }
+
     if (loginBtn) {
         loginBtn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -20,34 +38,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Функции управления
-    window.openModal = function(type) {
-        overlay.style.display = 'block';
-        if (type === 'login') {
-            modalLogin.style.display = 'flex';
-            modalRegister.style.display = 'none';
-        } else {
-            modalLogin.style.display = 'none';
-            modalRegister.style.display = 'flex';
-        }
-    };
+    document.querySelectorAll('[data-switch-modal]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            clearErrors();
+            openModal(link.dataset.switchModal);
+        });
+    });
 
-    window.closeModals = function() {
-        clearErrors(); // Очищаем ошибки при закрытии окна
-        overlay.style.display = 'none';
-        modalLogin.style.display = 'none';
-        modalRegister.style.display = 'none';
-    };
+    document.querySelectorAll('[data-close-modals]').forEach((btn) => {
+        btn.addEventListener('click', closeModals);
+    });
 
-    window.switchModal = function(type) {
-        clearErrors(); // Очищаем ошибки при переходе между входом и регистрацией
-        openModal(type);
-    };
-
-    // Закрытие по клику на фон
     overlay.addEventListener('click', closeModals);
 
-    // Автоматическое открытие нужной модалки, если Laravel вернул ошибку
     if (document.body.dataset.openModal) {
         openModal(document.body.dataset.openModal);
     }

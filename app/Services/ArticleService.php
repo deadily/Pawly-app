@@ -26,16 +26,28 @@ class ArticleService
     {
         if ($bannerPhoto) {
             $path = $bannerPhoto->store('articles', 'public');
-            $data['banner_photo_url'] = Storage::url($path);
+            $data['banner_photo'] = Storage::url($path);
+        } else {
+            unset($data['banner_photo']);
         }
-
-        unset($data['banner_photo']);
 
         $data['user_id'] = $userId;
         $data['is_approved'] = false;
 
         return Article::create($data);
     }
+
+
+    public function rejectArticle(Article $article): void
+    {
+        if ($article->banner_photo) {
+            $relativePath = str_replace('/storage/', '', $article->banner_photo);
+            Storage::disk('public')->delete($relativePath);
+        }
+
+        $article->delete();
+    }
+
 
     public function getArticleRatingData(Article $article, ?int $userId): array
     {
