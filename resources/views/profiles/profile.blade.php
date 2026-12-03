@@ -81,33 +81,35 @@
                 </form>
             </section>
 
-            <section class="blue-card pets-section">
-                <div class="pet-slot add-slot">
-                    <div class="add-box">
-                        <a href="{{ route('petreg') }}">
-                            <img src="{{ asset('img/plus.svg') }}" alt="Добавить" class="add">
-                        </a>
-                    </div>
-                    <a href="{{ route('petreg') }}" class="add-pet-link">
-                        <button type="button" class="btn-white-pill">Добавить питомца</button>
-                    </a>
-                </div>
-
-                @forelse($user->pets as $pet)
-                    <div class="pet-slot">
-                        <div class="pet-card {{ $pet->is_alive === false ? 'memorial-pet' : '' }}">
-                            <img src="{{ $pet->pet_avatar_url ?? asset('img/cat-5.png') }}" 
-                                alt="{{ $pet->name }}" class="pet-img">
-                            <a href="{{ route('pet.profile', $pet->petID) }}">
-                                <div class="pet-overlay">{{ $pet->name }}</div>
+            @cannot('view-admin')
+                <section class="blue-card pets-section">
+                    <div class="pet-slot add-slot">
+                        <div class="add-box">
+                            <a href="{{ route('petreg') }}">
+                                <img src="{{ asset('img/plus.svg') }}" alt="Добавить" class="add">
                             </a>
                         </div>
+                        <a href="{{ route('petreg') }}" class="add-pet-link">
+                            <button type="button" class="btn-white-pill">Добавить питомца</button>
+                        </a>
                     </div>
-                @empty
-                    <div class="pet-slot empty-slot"></div>
-                    <div class="pet-slot empty-slot"></div>
-                @endforelse
-            </section>
+
+                    @forelse($user->pets as $pet)
+                        <div class="pet-slot">
+                            <div class="pet-card {{ $pet->is_alive === false ? 'memorial-pet' : '' }}">
+                                <img src="{{ $pet->pet_avatar_url ?? asset('img/cat-5.png') }}" 
+                                    alt="{{ $pet->name }}" class="pet-img">
+                                <a href="{{ route('pet.profile', $pet->petID) }}">
+                                    <div class="pet-overlay">{{ $pet->name }}</div>
+                                </a>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="pet-slot empty-slot"></div>
+                        <div class="pet-slot empty-slot"></div>
+                    @endforelse
+                </section>
+            @endcannot
         @else
             <div class="error-message">
                 <p>Ошибка загрузки профиля. Данные пользователя недоступны.</p>

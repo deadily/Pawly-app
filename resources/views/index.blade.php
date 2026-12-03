@@ -26,6 +26,7 @@
                                 <a href="{{ route('articles.index') }}" class="login-link admin-mod-link">
                                     Модерация статей
                                 </a>
+                                <a href="{{ route('profile') }}">Профиль</a>
                             @endcan
                             
                             @can('is-user')
