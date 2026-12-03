@@ -25,8 +25,9 @@ class ArticleService
     public function createArticle(array $data, int $userId, ?UploadedFile $bannerPhoto = null): Article
     {
         if ($bannerPhoto) {
-            $path = $bannerPhoto->store('articles', 'public');
-            $data['banner_photo'] = Storage::url($path);
+            $mime = $bannerPhoto->getMimeType();
+            $base64 = base64_encode(file_get_contents($bannerPhoto->getRealPath()));
+            $data['banner_photo'] = "data:{$mime};base64,{$base64}";
         } else {
             unset($data['banner_photo']);
         }
@@ -40,11 +41,6 @@ class ArticleService
 
     public function rejectArticle(Article $article): void
     {
-        if ($article->banner_photo) {
-            $relativePath = str_replace('/storage/', '', $article->banner_photo);
-            Storage::disk('public')->delete($relativePath);
-        }
-
         $article->delete();
     }
 

@@ -8,15 +8,15 @@ use App\Models\PetPhoto;
 use App\Models\Thing;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 
 class PetService
 {
     public function createPet(User $user, array $data, ?UploadedFile $avatar = null): Pet
     {
         if ($avatar) {
-            $path = $avatar->store('pets/avatars', 'public');
-            $data['pet_avatar_url'] = Storage::url($path);
+            $mime = $avatar->getMimeType();
+            $base64 = base64_encode(file_get_contents($avatar->getRealPath()));
+            $data['pet_avatar_url'] = "data:{$mime};base64,{$base64}";
         }
 
         unset($data['pet_avatar']);
@@ -30,10 +30,12 @@ class PetService
             return false;
         }
 
-        $path = $photo->store('pets/gallery', 'public');
+        $mime = $photo->getMimeType();
+        $base64 = base64_encode(file_get_contents($photo->getRealPath()));
 
-        $pet->photos()->create([
-            'photo_url' => Storage::url($path),
+        PetPhoto::create([
+            'pet_id'    => $pet->petID,
+            'photo_url' => "data:{$mime};base64,{$base64}",
         ]);
 
         return true;
@@ -41,9 +43,6 @@ class PetService
 
     public function deleteGalleryPhoto(PetPhoto $photo): void
     {
-        $relativePath = str_replace('/storage/', '', $photo->photo_url);
-        Storage::disk('public')->delete($relativePath);
-
         $photo->delete();
     }
 

@@ -38,7 +38,6 @@ body {
     background-color: #fff;
     border-radius: 15px;
     box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-    flex-direction: column;
 }
 
 header {
@@ -93,7 +92,7 @@ header {
     width: auto;
 }
 
-.back-link:hover{
+.back-link:hover {
     text-decoration: underline;
 }
 
@@ -197,10 +196,54 @@ header {
     gap: 15px;
 }
 
+.rating-bar .paw-icon {
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.rating-bar .paw-icon.hovered,
+.rating-bar .paw-icon.active {
+    filter: brightness(0.55) saturate(1.6);
+    transform: scale(1.08);
+}
+
+.rating-bar-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.rating-bar-disabled .paw-icon {
+    cursor: not-allowed;
+}
+
 .paw-icon {
     width: 30px;
     height: 30px;
     object-fit: contain;
+}
+
+.article-meta {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.avg-rating-text {
+    font-size: 0.85em;
+    color: #666;
+}
+
+.rating-status {
+    font-size: 0.85em;
+    color: #4caf50;
+    margin-top: 8px;
+    height: 18px;
+}
+
+.rating-guest-hint {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 8px;
 }
 
 .footer {
@@ -254,7 +297,7 @@ header {
     .logo-container img {
         height: 35px;
     }
-    
+
     .top-nav {
         gap: 20px;
         font-size: 16px;
@@ -273,13 +316,6 @@ header {
         width: 100%;
         flex-direction: row;
         gap: 10px;
-    }
-    
-
-    @media (max-width: 480px) {
-        .side-images {
-            flex-direction: column;
-        }
     }
 
     .side-img-wrapper {
@@ -316,46 +352,8 @@ header {
     }
 }
 
-.article-meta {
-    margin-top: 20px;
-    font-size: 0.9em;
-    color: #666;
-}
-
-.avg-rating-text {
-    font-size: 0.85em;
-    color: #666;
-}
-
-.rating-status {
-    font-size: 0.85em;
-    color: #4caf50;
-    margin-top: 8px;
-    height: 18px;
-}
-
-.rating-bar-disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.rating-bar-disabled .paw-icon {
-    cursor: not-allowed;
-}
-
-.rating-guest-hint {
-    font-size: 0.85em;
-    color: #666;
-    margin-top: 8px;
-}
-
-.rating-bar .paw-icon {
-    cursor: pointer;
-    transition: filter 0.2s ease, transform 0.15s ease;
-}
-
-.rating-bar .paw-icon.hovered,
-.rating-bar .paw-icon.active {
-    filter: brightness(0.55) saturate(1.6);
-    transform: scale(1.08);
+@media (max-width: 480px) {
+    .side-images {
+        flex-direction: column;
+    }
 }
