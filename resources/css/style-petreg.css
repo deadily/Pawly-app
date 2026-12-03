@@ -17,6 +17,7 @@
     margin: 0;
     padding: 0;
 }
+
 body {
     font-family: 'Philosopher', sans-serif;
     background-color: #AAD7F3;
@@ -162,19 +163,25 @@ h1 {
 
 .photo-upload {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     width: 100%;
     height: 100%;
-    min-height: 150px;
+    min-height: 130px;
     background-color: #fff;
-    border-radius: 15px;
+    border: 2px dashed #8CC5EA;
+    border-radius: 12px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
     cursor: pointer;
     color: #969696;
     font-size: 16px;
-    text-align: center;
     padding: 20px;
+}
+
+.photo-upload:hover {
+    border-color: #6fb2de;
 }
 
 .btn-submit {
@@ -215,70 +222,13 @@ h1 {
     color: #000;
 }
 
-.back-link:hover{
+.back-link:hover {
     text-decoration: underline;
 }
 
 .back-link img {
     width: 40px;
     height: auto;
-}
-
-@media (max-width: 768px) {
-    body {
-        padding: 10px;
-    }
-
-    .card {
-        padding: 30px 20px;
-    }
-
-    h1 {
-        font-size: 26px;
-    }
-
-    .pet-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-
-    .data-section {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .left-col, 
-    .right-column {
-        width: 100%;
-    }
-
-    .right-column {
-        aspect-ratio: 16 / 9;
-    }
-
-    .photo-upload {
-        min-height: auto;
-        height: 100%;
-    }
-
-    .input-field {
-        font-size: 14px;
-        padding: 15px 20px;
-    }
-
-    .btn-submit {
-        width: 100%;
-        font-size: 20px;
-    }
-
-    .back-link {
-        bottom: 20px;
-        left: 20px;
-        font-size: 20px;
-    }
-    .back-link img {
-        width: 30px;
-    }
 }
 
 .is-hidden {
@@ -299,19 +249,9 @@ h1 {
 .error-msg {
     color: red;
     font-size: 0.85em;
-}
-
-.photo-upload {
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    border: 2px dashed #8CC5EA;
-    padding: 20px;
-    border-radius: 12px;
-    min-height: 130px;
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 10px;
 }
 
 .pet-preview-img {
@@ -332,4 +272,127 @@ h1 {
     font-size: 0.8em;
     margin-top: 5px;
     color: #333;
+}
+
+@media (max-width: 992px) {
+    .card {
+        padding: 40px 30px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 15px;
+        align-items: flex-start;
+    }
+
+    .card {
+        padding: 30px 20px;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        font-size: 16px;
+        margin-top: 15px;
+    }
+
+    .subtitle {
+        margin-bottom: 20px;
+    }
+
+    .pet-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .pet-card {
+        border-radius: 12px;
+    }
+
+    .data-section {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .left-col,
+    .right-column {
+        width: 100%;
+    }
+
+    .right-column {
+        aspect-ratio: 16 / 9;
+    }
+
+    .photo-upload {
+        min-height: 120px;
+        height: 100%;
+    }
+
+    .input-field {
+        font-size: 14px;
+        padding: 15px 20px;
+        border-radius: 12px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        font-size: 20px;
+    }
+
+    .back-link {
+        position: static;
+        margin-top: 20px;
+        align-self: flex-start;
+        font-size: 18px;
+    }
+
+    .back-link img {
+        width: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .pet-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pet-card {
+        aspect-ratio: 1 / 1;
+    }
+
+    .section-title {
+        font-size: 15px;
+    }
+
+    .btn-submit {
+        font-size: 18px;
+        padding: 14px;
+    }
+
+    .back-link {
+        font-size: 16px;
+    }
+
+    .pet-preview-img {
+        max-width: 80px;
+        max-height: 80px;
+    }
 }

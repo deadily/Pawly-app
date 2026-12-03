@@ -17,6 +17,7 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     font-family: 'Philosopher', sans-serif;
     color: #000;
@@ -60,23 +61,6 @@ header {
 
 .logo-container img {
     height: 50px;
-    width: auto;
-}
-
-.login-container {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.login-link {
-    text-decoration: none;
-    color: #000;
-    font-size: 16px;
-}
-
-.login-icon {
-    height: 20px;
     width: auto;
 }
 
@@ -174,24 +158,10 @@ header {
 }
 
 .footer-content {
-    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-}
-
-.footer-left {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.footer-left img {
-    height: 30px;
-    width: auto;
-    display: block;
 }
 
 .copyright {
@@ -206,6 +176,7 @@ header {
 
     .main-content {
         padding-top: 40px;
+        padding-bottom: 40px;
     }
 
     .main-title {
@@ -222,24 +193,78 @@ header {
         max-width: 100%;
         padding: 15px 20px;
     }
+
     .feature-card li {
         font-size: 15px;
     }
+
     .copyright {
         font-size: 15px;
-    }   
+    }
 
     .error-card {
         padding: 40px 20px;
     }
+
     .error-title {
         font-size: 80px;
     }
+
     .error-text {
         font-size: 18px;
     }
+
     .back-home-btn {
         padding: 12px 30px;
         font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 92%;
+    }
+
+    .logo-container img {
+        height: 30px;
+    }
+
+    .main-title {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .feature-card {
+        padding: 12px 15px;
+        border-radius: 12px;
+    }
+
+    .feature-card li {
+        font-size: 14px;
+    }
+
+    .copyright {
+        font-size: 13px;
+    }
+
+    .error-card {
+        padding: 30px 15px;
+        border-radius: 12px;
+    }
+
+    .error-title {
+        font-size: 60px;
+        margin-bottom: 15px;
+    }
+
+    .error-text {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .back-home-btn {
+        padding: 10px 25px;
+        font-size: 14px;
+        border-radius: 12px;
     }
 }

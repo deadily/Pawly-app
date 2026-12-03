@@ -63,7 +63,6 @@ header {
 
 .top-nav {
     display: flex;
-    gap: 300px;
     font-family: 'Philosopher', sans-serif;
     font-size: 18px;
     color: #8CC5EA;
@@ -126,6 +125,7 @@ header {
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-width: 0;
 }
 
 .text-card h2 {
@@ -137,6 +137,8 @@ header {
     border-bottom: 1px solid #000;
     padding-bottom: 5px;
     display: inline-block;
+    word-break: break-word;
+    max-width: 100%;
 }
 
 .text-body p {
@@ -146,6 +148,7 @@ header {
     text-align: center;
     margin-bottom: 15px;
     color: #000000;
+    word-break: break-word;
 }
 
 .text-body p:last-child {
@@ -226,6 +229,8 @@ header {
     margin-top: 20px;
     font-size: 0.9em;
     color: #666;
+    text-align: center;
+    word-break: break-word;
 }
 
 .avg-rating-text {
@@ -249,27 +254,14 @@ header {
 .footer {
     padding-bottom: 20px;
     padding-top: 20px;
+    margin-top: auto;
 }
 
 .footer-content {
-    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-}
-
-.footer-left {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.footer-left img {
-    width: 30px;
-    height: auto;
-    display: block;
 }
 
 .copyright {
@@ -288,18 +280,18 @@ header {
         padding: 20px;
         box-shadow: none;
         max-width: 100%;
+        min-height: auto;
     }
 
-    .header {
+    header {
         padding-top: 10px;
     }
 
-    .logo-container img {
+    .logo-img {
         height: 35px;
     }
 
     .top-nav {
-        gap: 20px;
         font-size: 16px;
     }
 
@@ -312,6 +304,10 @@ header {
         padding: 20px;
     }
 
+    .text-card h2 {
+        font-size: 28px;
+    }
+
     .side-images {
         width: 100%;
         flex-direction: row;
@@ -320,10 +316,12 @@ header {
 
     .side-img-wrapper {
         height: 180px;
+        flex: 1;
     }
 
     .rating-bar {
         gap: 10px;
+        padding: 10px 25px;
     }
 
     .paw-icon {
@@ -332,28 +330,72 @@ header {
     }
 
     .footer {
-        justify-content: space-between;
-        position: static;
-    }
-
-    .footer-content {
-        flex-direction: row;
-        gap: 10px;
-    }
-
-    .footer-left {
-        position: static;
-        transform: none;
-        order: 1;
+        margin-top: 30px;
     }
 
     .copyright {
-        order: 2;
+        font-size: 12px;
     }
 }
 
 @media (max-width: 480px) {
+    .page-wrapper {
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .logo-img {
+        height: 30px;
+    }
+
+    .top-nav {
+        font-size: 14px;
+    }
+
+    .back-link {
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .hero-image-wrapper {
+        height: 160px;
+        margin-bottom: 20px;
+    }
+
+    .text-card {
+        padding: 15px;
+    }
+
+    .text-card h2 {
+        font-size: 24px;
+    }
+
+    .text-body p {
+        font-size: 13px;
+    }
+
     .side-images {
         flex-direction: column;
+    }
+
+    .side-img-wrapper {
+        height: 150px;
+    }
+
+    .rating-bar {
+        padding: 8px 20px;
+    }
+
+    .paw-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .rating-title {
+        font-size: 14px;
+    }
+
+    .article-meta {
+        font-size: 0.8em;
     }
 }
