@@ -22,7 +22,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile/{id}', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/blog', [ArticleController::class, 'index'])->name('articles.index');
-    Route::get('/blog/{article}', [ArticleController::class, 'show'])->name('articles.show');
 
     Route::middleware('not_admin')->group(function () {
         Route::get('/main', [ProfileController::class, 'main'])->name('main');
@@ -42,9 +41,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/blog/{article}/rate', [ArticleController::class, 'rate'])->name('articles.rate');
     });
 
+    Route::get('/blog/{article}', [ArticleController::class, 'show'])
+        ->whereNumber('article')
+        ->name('articles.show');
+
     Route::middleware('admin')->group(function () {
         Route::patch('/blog/admin/{article}/approve', [ArticleController::class, 'approve'])->name('articles.approve');
         Route::delete('/blog/admin/{article}/reject', [ArticleController::class, 'reject'])->name('articles.reject');
     });
 });
-
