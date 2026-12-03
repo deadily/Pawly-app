@@ -106,4 +106,13 @@ class PetController extends Controller
             abort(403, 'Доступ запрещен.');
         }
     }
+
+    public function profile(Pet $pet)
+    {
+        $this->authorizeOwner($pet);
+
+        $pet->load(['type', 'photos', 'things']);
+
+        return view('profiles.petprofile', compact('pet'));
+    }
 }

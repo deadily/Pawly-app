@@ -14,6 +14,16 @@ class AuthController extends Controller
         private AuthService $authService
     ) {}
 
+    public function home()
+    {
+        return view('index');
+    }
+
+    public function showLogin()
+    {
+        return redirect()->route('home')->with('openLoginModal', true);
+    }
+    
     public function login(Request $request)
     {
         $validator = AuthValidator::makeLogin($request->all());

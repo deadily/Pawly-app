@@ -8,6 +8,29 @@ use Illuminate\Support\Facades\Auth;
 
 class ProfileController extends Controller
 {
+    public function main()
+    {
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+
+        $alivePets = $user->pets->filter(fn ($pet) => $pet->is_alive !== false);
+        $widgetPet = $alivePets->isNotEmpty() ? $alivePets->random() : null;
+
+        $daysTogether = 0;
+        if ($widgetPet && $widgetPet->date_of_birth) {
+            $daysTogether = (int) $widgetPet->date_of_birth->startOfDay()->diffInDays(now()->startOfDay());
+        }
+
+        return view('main', compact('user', 'widgetPet', 'daysTogether'));
+    }
+
+    public function show()
+    {
+        $user = Auth::user();
+
+        return view('profiles.profile', compact('user'));
+    }
+
     public function update(Request $request, int $id)
     {
         /** @var \App\Models\User $user */
