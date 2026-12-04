@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Models\Tag;
 use App\Services\ArticleService;
-use App\Validators\ArticleValidator;
+use App\Requests\ArticleRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -26,7 +26,6 @@ class ArticleController extends Controller
         return view('articles.index', compact('articles', 'pendingArticles', 'tags', 'filters'));
     }
 
-
     public function create()
     {
         return view('articles.create', ['tags' => Tag::all()]);
@@ -34,7 +33,7 @@ class ArticleController extends Controller
 
     public function store(Request $request)
     {
-        $validated = ArticleValidator::validateStore($request->all());
+        $validated = ArticleRequest::validateStore($request->all());
 
         $this->articleService->createArticle(
             $validated,
@@ -68,10 +67,9 @@ class ArticleController extends Controller
         return redirect()->back()->with('success', 'Заявка отклонена и удалена.');
     }
 
-
     public function rate(Request $request, Article $article)
     {
-        $validated = ArticleValidator::validateRate($request->all());
+        $validated = ArticleRequest::validateRate($request->all());
 
         $average = $this->articleService->rateArticle(
             $article,

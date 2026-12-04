@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AuthService;
-use App\Validators\AuthValidator;
+use App\Requests\AuthRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -26,7 +26,7 @@ class AuthController extends Controller
     
     public function login(Request $request)
     {
-        $validator = AuthValidator::makeLogin($request->all());
+        $validator = AuthRequest::makeLogin($request->all());
 
         if ($validator->fails()) {
             return $this->redirectBackWithModal($validator->errors()->toArray(), 'openLoginModal');
@@ -45,7 +45,7 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-        $validator = AuthValidator::makeRegister($request->all());
+        $validator = AuthRequest::makeRegister($request->all());
 
         if ($validator->fails()) {
             return $this->redirectBackWithModal($validator->errors()->toArray(), 'openRegisterModal');

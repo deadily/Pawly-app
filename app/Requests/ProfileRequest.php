@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Validators;
+namespace App\Requests;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
-class ProfileValidator
+class ProfileRequest
 {
     public static function validateUpdate(array $data, int $userId): array
     {

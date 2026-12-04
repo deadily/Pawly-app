@@ -6,7 +6,7 @@ use App\Models\Pet;
 use App\Models\PetPhoto;
 use App\Models\Type;
 use App\Services\PetService;
-use App\Validators\PetValidator;
+use App\Requests\PetRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -23,7 +23,7 @@ class PetController extends Controller
 
     public function store(Request $request)
     {
-        $validated = PetValidator::validateStore($request->all());
+        $validated = PetRequest::validateStore($request->all());
 
         $this->petService->createPet(
             Auth::user(),
@@ -39,7 +39,7 @@ class PetController extends Controller
     {
         $this->authorizeOwner($pet);
 
-        $validated = PetValidator::validateUpdate($request->all());
+        $validated = PetRequest::validateUpdate($request->all());
         $pet->update($validated);
 
         return back()->with('success', 'Данные питомца обновлены!');
@@ -48,7 +48,7 @@ class PetController extends Controller
     public function storePhoto(Request $request, Pet $pet)
     {
         $this->authorizeOwner($pet);
-        PetValidator::validatePhoto($request->all());
+        PetRequest::validatePhoto($request->all());
 
         if (! $this->petService->addGalleryPhoto($pet, $request->file('photo'))) {
             return back()->withErrors(['photo' => 'В галерею можно загрузить максимум 4 фотографии.']);
@@ -92,7 +92,7 @@ class PetController extends Controller
     {
         $this->authorizeOwner($pet);
 
-        $validated = PetValidator::validateRecommendations($request->all());
+        $validated = PetRequest::validateRecommendations($request->all());
 
         $pet->things()->sync($validated['thing_ids'] ?? []);
 

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Validators;
+namespace App\Requests;
 
 use Illuminate\Contracts\Validation\Validator as ValidatorContract;
 use Illuminate\Support\Facades\Validator;
 
-class AuthValidator
+class AuthRequest
 {
     public static function makeLogin(array $data): ValidatorContract
     {

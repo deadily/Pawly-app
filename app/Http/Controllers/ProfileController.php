@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Validators\ProfileValidator;
+use App\Requests\ProfileRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -40,7 +40,7 @@ class ProfileController extends Controller
             abort(403, 'Нельзя изменять чужой профиль.');
         }
 
-        $validated = ProfileValidator::validateUpdate($request->all(), $user->userID);
+        $validated = ProfileRequest::validateUpdate($request->all(), $user->userID);
 
         $user->update($validated);
 

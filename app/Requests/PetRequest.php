@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Validators;
+namespace App\Requests;
 
 use App\Models\Type;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
-class PetValidator
+class PetRequest
 {
     public static function validateStore(array $data): array
     {
@@ -65,6 +65,4 @@ class PetValidator
             'thing_ids.*' => ['integer', 'exists:things,thingID'],
         ])->validate();
     }
-
-
 }

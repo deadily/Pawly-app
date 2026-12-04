@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Validators;
+namespace App\Requests;
 
 use Illuminate\Support\Facades\Validator;
 
-class ArticleValidator
+class ArticleRequest
 {
     public static function validateStore(array $data): array
     {
@@ -25,7 +25,6 @@ class ArticleValidator
             'banner_photo.max'   => 'Размер картинки не должен превышать 5 МБ.',
         ])->validate();
     }
-
 
     public static function validateRate(array $data): array
     {
